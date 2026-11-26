@@ -37,14 +37,15 @@ export const PAIRS = [
 // Exported so project case-study pages can embed the same stage for their own pair.
 export function Stage({ pair }) {
   const box = useRef(null)
-  const [pos, setPos] = useState(50)
+  const [pos, setPos] = useState(30)
   const [touched, setTouched] = useState(false)
 
-  // Switching projects resets the stage to centre — the handle's own pulse
-  // ring (CSS) invites the drag instead of sweeping the photo back and forth.
+  // Switching projects resets the stage to mostly-after (30% before / 70%
+  // after) — the handle's own pulse ring (CSS) invites the drag instead of
+  // sweeping the photo back and forth.
   useEffect(() => {
     setTouched(false)
-    setPos(50)
+    setPos(30)
   }, [pair.title])
 
   const move = (clientX) => {
